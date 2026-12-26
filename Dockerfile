@@ -1,4 +1,4 @@
-FROM rust:1.98 AS base
+FROM rust:1.100 AS base
 RUN apt update && apt upgrade -y && apt install -y cmake && apt clean && rm -rf /var/lib/apt/lists/*
 RUN cargo install cargo-chef --version ^0.1
 RUN cargo install sccache --version ^0.12
@@ -25,7 +25,7 @@ FROM ubuntu:26.04
 
 RUN apt update && apt install -y xz-utils && apt clean && rm -rf /var/lib/apt/lists/*
 
-ARG S6_OVERLAY_VERSION="3.2.1.0"
+ARG S6_OVERLAY_VERSION="3.2.3.2"
 ARG S6_OVERLAY_ARCH="x86_64"
 
 WORKDIR /app
