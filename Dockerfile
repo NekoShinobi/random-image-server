@@ -1,7 +1,7 @@
 FROM rust:1.100 AS base
 RUN apt update && apt upgrade -y && apt install -y cmake && apt clean && rm -rf /var/lib/apt/lists/*
 RUN cargo install cargo-chef --version ^0.1
-RUN cargo install sccache --version ^0.12
+RUN cargo install sccache --version ^0.23
 ENV RUSTC_WRAPPER=sccache SCCACHE_DIR=/sccache
 
 FROM base AS planner
